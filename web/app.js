@@ -1,0 +1,60 @@
+import * as THREE from 'three';
+import {createAppearance} from './appearance.js';
+import {installJoystick} from './joystick.js';
+import {addObstacles} from './obstacles.js';
+import {createSkin} from './skin.js';
+import {displayFrame} from './display_frame.js';
+import {OrbitControls} from '/vendor/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#f5f5f7');scene.fog=new THREE.Fog('#f5f5f7',15,40);
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.01,100);camera.up.set(0,0,1);camera.position.set(4,-6,3);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);$('viewport').append(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,1);controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x94949b,2.4));const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(3,-4,8);scene.add(light);addObstacles(scene);
+const floor=new THREE.GridHelper(40,80,0xc0c3c8,0xe0e2e6);floor.rotation.x=Math.PI/2;scene.add(floor);
+let appearance=null,skins={},visualVersion=0;
+function makeVisual(data){const key=$('appearance').value;return data.robot==='sih2300'&&key!=='native'?createSkin(data,skins[key]):createAppearance(data)}
+let motion=null,library=[],catalog=[],playing=false,time=0,last=performance.now(),loadVersion=0;
+function notice(text){$('notice').textContent=text}
+function clearMotion(){++visualVersion;$('appearance').disabled=true;if(appearance){scene.remove(appearance.group);appearance.dispose();appearance=null}motion=null;playing=false;time=0;$('play').textContent='▶';for(const id of ['actualVx','actualVy','distance'])$(id).textContent='—';$('kind').textContent='尚未载入动作';$('chart').getContext('2d').clearRect(0,0,560,100);$('timeline').value=0}
+function validate(m){if(m.robot!==$('robot').value||m.fps!==25||!['source','generated'].includes(m.kind)||!Array.isArray(m.parents)||!Array.isArray(m.positions)||m.positions.length<2||m.positions.length>10000)throw Error('动作契约不匹配');m.parents.forEach((p,i)=>{if(!Number.isInteger(p)||p>=i||p< -1)throw Error('骨架拓扑无效')});for(const frame of m.positions){if(frame.length!==m.parents.length||frame.some(p=>p.length!==3||p.some(v=>!Number.isFinite(v))))throw Error('动作含非法坐标')}}
+async function selectMotion(entry,request=null,provided=null){const version=++loadVersion;clearMotion();notice(request?'正在运行 Root → Pose…':'加载动作…');try{const res=provided?null:request ? await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)}) : await fetch('/motions/'+entry.file);if(res?.status===429)throw Error('已有生成请求，请稍后重试');if(res&&!res.ok)throw Error('无法载入动作');const data=displayFrame(provided||await res.json());if(version!==loadVersion)return;validate(data);notice('加载机器人外观…');const visual=await makeVisual(data);if(version!==loadVersion){visual.dispose();return}appearance=visual;scene.add(visual.group);motion=data;$('appearance').disabled=false;const p=new THREE.Vector3(...motion.positions[0][0]);controls.target.set(p.x,p.y,1);camera.position.set(p.x+4,p.y-6,3);$('kind').textContent=(data.kind==='generated'?'模型生成 · ':'数据动作 · ')+entry.label;$('timeline').max=(motion.positions.length-1)/25;notice('');drawChart();renderLibrary();playing=true;$('play').textContent='Ⅱ'}catch(e){if(version===loadVersion)notice(e.message)}}
+function renderLibrary(){const container=$('motions');container.replaceChildren();const entries=library.filter(m=>m.robot===$('robot').value&&m.label.toLowerCase().includes($('search').value.toLowerCase()));for(const entry of entries){const b=document.createElement('button');b.textContent=entry.label;b.classList.toggle('selected',motion?.label===entry.label);b.onclick=()=>{stopStream();selectMotion(entry)};container.append(b)}if(!entries.length)container.textContent='暂无已发布动作'}
+function drawChart(){const ctx=$('chart').getContext('2d');ctx.clearRect(0,0,560,100);const velocities=motion.positions.slice(1).map((f,i)=>[0,1].map(k=>(f[0][k]-motion.positions[i][0][k])*25));const max=Math.max(.1,...velocities.flat().map(Math.abs));ctx.strokeStyle='#e0e2e7';ctx.beginPath();ctx.moveTo(0,50);ctx.lineTo(560,50);ctx.stroke();for(let axis=0;axis<2;axis++){ctx.strokeStyle=axis?'#7196b8':'#414952';ctx.lineWidth=2;ctx.beginPath();velocities.forEach((v,i)=>{const x=i/(velocities.length-1||1)*560,y=50-v[axis]/max*43;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}}
+function updatePose(){if(!motion)return;const end=(motion.positions.length-1)/25;time=Math.min(time,end);const i=Math.min(Math.floor(time*25),motion.positions.length-2),a=time*25-i;const f=motion.positions[i],g=motion.positions[i+1];appearance?.update(i,a);const root=new THREE.Vector3(...f[0]).lerp(new THREE.Vector3(...g[0]),a);if($('follow').ariaPressed==='true'){const target=new THREE.Vector3(root.x,root.y,1);const delta=target.clone().sub(controls.target);camera.position.add(delta);controls.target.copy(target)}$('actualVx').textContent=((g[0][0]-f[0][0])*25).toFixed(2);$('actualVy').textContent=((g[0][1]-f[0][1])*25).toFixed(2);$('distance').textContent=Math.hypot(root.x-motion.positions[0][0][0],root.y-motion.positions[0][0][1]).toFixed(2);$('timeline').value=time;$('time').textContent=`${time.toFixed(2)} / ${end.toFixed(2)} s`}
+function togglePlay(){if(streaming){stopStream();return}if(!motion)return;if(time>=(motion.positions.length-1)/25)time=0;playing=!playing;$('play').textContent=playing?'Ⅱ':'▶'}
+$('play').onclick=togglePlay;$('reset').onclick=()=>{if(streaming)stopStream();time=0;updatePose()};$('timeline').oninput=e=>{if(streaming)stopStream();time=Number(e.target.value);updatePose()};
+for(const id of ['follow','grid'])$(id).onclick=()=>{$(id).ariaPressed=String($(id).ariaPressed!=='true');if(id==='grid')floor.visible=$(id).ariaPressed==='true'};
+for(const [button,panel] of [['libraryButton','library'],['trainingButton','training']])$(button).onclick=()=>{$(panel).hidden=!$(panel).hidden;$(button).ariaExpanded=String(!$(panel).hidden)};
+$('search').oninput=renderLibrary;$('robot').onchange=()=>{$('appearance').hidden=$('robot').value!=='sih2300';++loadVersion;clearMotion();renderLibrary();renderStatus();const entry=library.find(m=>m.robot===$('robot').value);if(entry)selectMotion(entry);else notice('此本体尚未发布动作。训练继续进行中。')};
+$('appearance').onchange=async()=>{if(!motion)return;const data=motion,version=++visualVersion;notice('加载外观…');try{const next=await makeVisual(data);if(version!==visualVersion||motion!==data){next.dispose();return}scene.remove(appearance.group);appearance.dispose();appearance=next;scene.add(next.group);updatePose();notice('')}catch(e){if(version===visualVersion)notice(e.message)}};
+let generating=false,streaming=false,session=null,sequence=0,command=[0,0,0],streamEpoch=0;
+const resetJoystick=installJoystick($('joystick'),(vx,vy,wz)=>{command=[vx,vy,wz];$('wzValue').textContent=(wz*180/Math.PI).toFixed(0);$('vxValue').textContent=vx.toFixed(2);$('vyValue').textContent=vy.toFixed(2)});
+async function closeSession(token,robot){if(token)await fetch('/api/stream/close',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({robot,session:token,vx:0,vy:0})}).catch(()=>{})}
+function stopStream(){resetJoystick();++streamEpoch;streaming=false;playing=false;const old=session;session=null;closeSession(old,$('robot').value);$('generate').textContent='开始流式控制';$('play').textContent='▶';renderStatus()}
+async function startStream(){
+ const epoch=++streamEpoch,robot=$('robot').value;streaming=true;generating=true;session=null;sequence=0;$('generate').textContent='停止流式控制';renderStatus();notice('载入常驻 GPU 模型…');
+ try{while(streaming&&epoch===streamEpoch){
+  if(session&&motion&&((motion.positions.length-1)/25-time)>.4){await new Promise(r=>setTimeout(r,25));continue}
+  const res=await fetch('/api/stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({robot,session,sequence,vx:command[0],vy:command[1],wz:command[2]})});
+  if(res.status===429){await new Promise(r=>setTimeout(r,100));continue}if(!res.ok){const error=await res.json().catch(()=>({}));throw Error(error.error||'流式推理失败，请重新启动')}
+  const next=displayFrame(await res.json());if(epoch!==streamEpoch){await closeSession(next.session,robot);break}
+  if(next.sequence!==sequence+1)throw Error('流式帧顺序不一致');
+  session=next.session;sequence=next.sequence;
+  if(sequence===1){await selectMotion({label:'实时控制'},null,next);if(epoch!==streamEpoch)break}
+  else{for(const key of ['positions','body_positions','body_quaternions'])motion[key].push(...next[key].slice(1));
+   if(motion.positions.length>1000){for(const key of ['positions','body_positions','body_quaternions'])motion[key].splice(0,400);time=Math.max(0,time-16)}
+   $('timeline').max=(motion.positions.length-1)/25;playing=true;$('play').textContent='Ⅱ';drawChart();}
+  $('streamState').textContent=`GPU ${next.inference_ms.toFixed(0)} ms · 缓冲 ${Math.max(0,(motion.positions.length-1)/25-time).toFixed(2)} s · 局部指令 · 障碍物仅展示`;
+  generating=false;renderStatus();notice('');
+ }}catch(e){if(epoch===streamEpoch){notice(e.message);stopStream()}}finally{if(epoch===streamEpoch){generating=false;renderStatus()}}
+}
+addEventListener('pagehide',()=>closeSession(session,$('robot').value));
+$('generate').onclick=()=>streaming?stopStream():startStream();
+const changeRobot=$('robot').onchange;$('robot').onchange=()=>{stopStream();changeRobot()};
+function renderStatus(){const robot=catalog.find(r=>r.id===$('robot').value);document.querySelector('#command .badge').textContent=robot?.generation_ready?'模型已就绪':'等待模型';$('generate').disabled=!streaming&&!robot?.generation_ready;const parent=$('stages');parent.replaceChildren();for(const [key,label] of [['tokenizer','Pose Tokenizer · FSQ'],['root','Root Generator'],['pose','Pose Generator']]){const s=robot?.stages[key];const row=document.createElement('div');row.className='stage';const name=document.createElement('strong');name.textContent=label;row.append(name);if(s?.url?.startsWith('https://swanlab.cn/')){const link=document.createElement('a');link.href=s.url;link.target='_blank';link.rel='noopener';link.textContent='SwanLab ↗';row.append(link)}const detail=document.createElement('p');detail.textContent=s?`${({pending:'等待训练',started:'已启动',completed:'已完成',failed:'训练失败'})[s.state]} · ${Math.max(0,s.step).toLocaleString()} / 100,000`:'状态不可用';row.append(detail);const progress=document.createElement('progress');progress.max=100000;progress.value=Math.max(0,s?.step||0);row.append(progress);parent.append(row)}}
+async function poll(){try{const res=await fetch('/api/status');if(res&&!res.ok)throw Error();catalog=(await res.json()).robots;renderStatus();$('updated').textContent='状态读取于 '+new Date().toLocaleTimeString()+' · 不代表实时进程存活'}catch{$('updated').textContent='状态连接中断，显示上次记录'}}
+try{const res=await fetch('/api/library');if(res&&!res.ok)throw Error('动作库连接失败');const payload=await res.json();library=payload.motions;skins=payload.appearances?.sih2300||{};renderLibrary();const first=library.find(m=>m.robot===$('robot').value);if(first)await selectMotion(first);else notice('暂无已发布动作。模型训练中，可查看右上角训练状态。')}catch(e){notice(e.message)}
+poll();setInterval(poll,15000);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();togglePlay()}if(e.code==='KeyR')$('reset').click()});
+renderer.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000,.1);last=now;if(playing&&motion){time+=dt*(streaming?1:Number($('speed').value));if(time>=(motion.positions.length-1)/25){time=(motion.positions.length-1)/25;playing=false;$('play').textContent='▶'}}updatePose();controls.update();renderer.render(scene,camera)});

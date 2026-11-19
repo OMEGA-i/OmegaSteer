@@ -1,0 +1,218 @@
+{
+  "motionbricks_commit": "b042411fae38ee4d1af9aac82a37a1f8d14d6dd0",
+  "files": [
+    {
+      "path": "src/motionbricks/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/data/synthetic_dataset.py",
+      "sha256": "12671e3e0377b15399a3f31979954f9c3d76c5b2b28e97ac8c31fdc8bc7ca528"
+    },
+    {
+      "path": "src/motionbricks/helper/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/helper/data_training_util.py",
+      "sha256": "10aadb51b8980fcddcd792fea983eb570127941ef2268f637bee2ce10c5e2eae"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/inference/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/inference/motion_inference.py",
+      "sha256": "1093e0e5d76dc425893b53e817066032e709f995c69f68acf4c756cc93fa2855"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/models/pose_model.py",
+      "sha256": "6d3c1d0f233832bfe88cc939fda657ad229ae4f40319a720a4ab316b005c9365"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/models/root_model.py",
+      "sha256": "3266820bbfb6e5d1d83283bb0cf12a34243d3149da54ed0cf22df99c010d1a79"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/models/sampling.py",
+      "sha256": "408b468e292bf20a7231b27430c43796d5feeb1740edd3e358767c760e9122ec"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/neural_modules/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/neural_modules/mlp.py",
+      "sha256": "18722dc89da4f783f86b354b819d246b76c906c5f3712f3d9ac89d9d1bc4769a"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/neural_modules/pose_backbone.py",
+      "sha256": "61c93fe04d4c91f07aec134a7e8578992583247b9db622997127308a176e5c25"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/neural_modules/position_embedding.py",
+      "sha256": "95279ba90b78c49648fc24f88579a71a614a16fee7ace89b4bccd494ef193e2a"
+    },
+    {
+      "path": "src/motionbricks/motion_backbone/neural_modules/root_backbone.py",
+      "sha256": "5c725442a0e589f1422178f796c822065b524056fd26ce216bfd64861d0fefed"
+    },
+    {
+      "path": "src/motionbricks/motionlib/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/__init__.py",
+      "sha256": "d8afc90becc6641d975c6dd00eab840f814efd913280b09da429c35401c3a7c5"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/dual_root_global_joints.py",
+      "sha256": "6b86e0a639e47f1247ba4ce754e082d5b13c1488545624e0e8f4e562505efe69"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/motion_reps_base/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/motion_reps_base/dual_root_local_body.py",
+      "sha256": "b9b47d2776e188aff3937c0de975bf45c20bebe03664fc1c74f91f74c243f925"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/motion_reps_base/global_root_local_body.py",
+      "sha256": "51b1002a9889ac6e253a3c802e91c8dcd7da81e0d8cbd5d8d05e5e108b5b1a00"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/motion_reps_base/local_root_local_body.py",
+      "sha256": "1a8567f0dbe60cb7e3f29999bf23e254111a065e710f4463fc4db006ae6a3e8a"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/motion_reps_base/motion_rep_base.py",
+      "sha256": "79ca14575167bc0c131134949593851330abbadec96c44150621331e6d3beb33"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/motion_reps_base/seperate_root_local_body.py",
+      "sha256": "2c664104dfa4fcc072fda3e16d7c3e5a1353f2d7003eb187a57cca1b3821c164"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/tools/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/tools/changing_t_pose.py",
+      "sha256": "3b901fccc2126a549902ec8350db46864dcd10afcce4a61f086b98c9c19237d7"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/tools/feature_info.py",
+      "sha256": "7c5a44d21b909774e4b1524ea1bb2b24cdc544a432e785a4eddc8f118aa6301e"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/tools/feet.py",
+      "sha256": "73a63b52e8cdac708fbf74d512416f9aa5d03761279a1d191dc83e5c16915cc6"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/tools/heading.py",
+      "sha256": "1140b4fce62633abccbc75a141a7b9d319b35f0606bac73ff37a252a89ad1093"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/motion_reps/tools/motion_features.py",
+      "sha256": "a02309646853241df6cd667419aed63a2ff8d52dc87168302557901f100444e1"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/skeletons/__init__.py",
+      "sha256": "4240f323ba922f7a81742db423931d1e3a0f265bc49315acc5a098d36b20fdc1"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/skeletons/base.py",
+      "sha256": "5c558e6ff8da2e98dd75704ef658d4cc54467e93eb10ecf7ddcbf9897ce3ba1d"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/skeletons/g1.py",
+      "sha256": "6f5bc54dfafed7fb8ccd6133ed6a5114ad5c260bbfb01354ab2bd121ae641eac"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/utils/rotations.py",
+      "sha256": "0e57a69fa1924fe0154517103cb828e5bee704db7a753541ac9ceb9b39587707"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/utils/stats.py",
+      "sha256": "aee62e176b6d8add8885a145d0cc9a1f98879bb64c9a37c2b6838fbbdc904566"
+    },
+    {
+      "path": "src/motionbricks/motionlib/core/utils/torch_utils.py",
+      "sha256": "13255f80d2ee0b0f7a3da3c0b8793a7d0eb3dc3df07e8ed0519c53e9d53786fe"
+    },
+    {
+      "path": "src/motionbricks/motionlib/train/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/motionlib/train/scheduler.py",
+      "sha256": "ea631096c067dcd12709736259c1ddc5dd7c1b91ef3dc38d7127e416b29b686e"
+    },
+    {
+      "path": "src/motionbricks/vqvae/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/vqvae/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/vqvae/models/motion_vqvae.py",
+      "sha256": "1f6eb590ae56f836c67b339c51ab31d9f4296b3f56130fce164dd3938da27db3"
+    },
+    {
+      "path": "src/motionbricks/vqvae/neural_modules/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/motionbricks/vqvae/neural_modules/encdec.py",
+      "sha256": "221c9fd462eafdd0395a55fd0fd07905f7544df2bf29e8124dfa5c0ac185eb05"
+    },
+    {
+      "path": "src/motionbricks/vqvae/neural_modules/encdec_double_cond.py",
+      "sha256": "3813850cc14fe403941f6f8cb572cef2db32b0061c5f54914bd5881bcfbc616e"
+    },
+    {
+      "path": "src/motionbricks/vqvae/neural_modules/quantize_cnn_multihead.py",
+      "sha256": "dadbfca9097d6c5c33a743e6bc91ca76662b4a145eaece7b4755e9429224a747"
+    },
+    {
+      "path": "src/motionbricks/vqvae/neural_modules/resnet.py",
+      "sha256": "bbf64f2c54c6e2da628df2d3aee6336832ab87e50ea63d82a70d1c795ecb0ed3"
+    },
+    {
+      "path": "src/motionbricks/vqvae/neural_modules/vqvae.py",
+      "sha256": "7d2436a9450251dfef64436863c203a87b43863e72eec6d808ed98ca7ed5ab4e"
+    }
+  ],
+  "protomotions": {
+    "repository": "https://github.com/NVlabs/ProtoMotions",
+    "commit": "13de0cccd06f53ce5c9cf9ec7d1932c7da73610f",
+    "file": "protomotions/utils/rotations.py",
+    "symbol": "normalize",
+    "upstream_file_sha256": "7930af586fc30eeae300cb273281385f79ca6b6016d7a190ea120fae84ad6cac",
+    "local_file": "src/joystick/vendor/protomotions_normalize.py"
+  },
+  "planner": "The 25 FPS robot planner and MotionBricks adapters are maintained in this source tree by OMEGA."
+}

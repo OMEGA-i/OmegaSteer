@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[project]
+license = {text = "Apache-2.0"}
+name = "robot-joystick"
+version = "0.1.0"
+description = "Independent G1/A3/SIH2300 MotionBricks Joysticks at 25 FPS for SuperMimicKit 50 Hz policies"
+requires-python = ">=3.11,<3.14"
+dependencies = ["torch>=2.6,<3", "lightning>=2.5,<3", "numpy>=2.1,<3", "scipy>=1.14,<2", "hydra-core>=1.3,<2", "einops>=0.8,<1", "vector-quantize-pytorch>=1.22,<2", "adam-atan2-pytorch>=0.4,<1", "mujoco==3.3.7"]
+[project.optional-dependencies]
+logging = ["swanlab>=0.10,<1"]
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/joystick", "src/motionbricks"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

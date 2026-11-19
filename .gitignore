@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+outputs/
+*.ckpt
+*.pt
+*.npy
+*.npz
+dist/
+node_modules/

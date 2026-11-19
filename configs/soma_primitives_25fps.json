@@ -1,0 +1,317 @@
+{
+  "origin_sha256": "585821c7cc4fd103e7d3d8e0710ece093b648b315a74c8c1fac57101ecb5bf98",
+  "source_fps": 30,
+  "target_fps": 25,
+  "conversion": "nearest 25 FPS frame to original source time; <=20ms; new 4-frame prompt lasts 0.16s",
+  "primitives": {
+    "idle": {
+      "source_id": "230313/idle_loop_001__A267.bvh",
+      "window_start_s": 0.0,
+      "window_start25": 0,
+      "phases": [
+        {
+          "name": "double_support",
+          "time_s": 1.3,
+          "frame25": 33,
+          "rounding_error_s": 0.020000000000000018
+        }
+      ]
+    },
+    "walk_forward_medium": {
+      "source_id": "230302/walk_ff_loop_180_R_002__A237.bvh",
+      "window_start_s": 0.0,
+      "window_start25": 0,
+      "phases": [
+        {
+          "name": "left_support",
+          "time_s": 1.5,
+          "frame25": 38,
+          "rounding_error_s": 0.020000000000000018
+        },
+        {
+          "name": "right_support",
+          "time_s": 0.9666666666666667,
+          "frame25": 24,
+          "rounding_error_s": -0.00666666666666671
+        }
+      ]
+    },
+    "walk_forward_fast": {
+      "source_id": "221115/walk_ff_loop_180_R_003__A061.bvh",
+      "window_start_s": 0.0,
+      "window_start25": 0,
+      "phases": [
+        {
+          "name": "left_support",
+          "time_s": 0.1,
+          "frame25": 3,
+          "rounding_error_s": 0.01999999999999999
+        },
+        {
+          "name": "right_support",
+          "time_s": 1.5333333333333334,
+          "frame25": 38,
+          "rounding_error_s": -0.01333333333333342
+        }
+      ]
+    },
+    "jog_forward_medium": {
+      "source_id": "230314/jog_ff_loop_180_R_001__A271.bvh",
+      "window_start_s": 0.0,
+      "window_start25": 0,
+      "phases": [
+        {
+          "name": "left_support",
+          "time_s": 1.5333333333333334,
+          "frame25": 38,
+          "rounding_error_s": -0.01333333333333342
+        },
+        {
+          "name": "right_support",
+          "time_s": 0.26666666666666666,
+          "frame25": 7,
+          "rounding_error_s": 0.013333333333333364
+        },
+        {
+          "name": "flight",
+          "time_s": 0.0,
+          "frame25": 0,
+          "rounding_error_s": 0.0
+        }
+      ]
+    },
+    "jog_forward_fast": {
+      "source_id": "230314/jog_ff_loop_180_R_002__A270.bvh",
+      "window_start_s": 1.0,
+      "window_start25": 25,
+      "phases": [
+        {
+          "name": "left_support",
+          "time_s": 1.4666666666666666,
+          "frame25": 37,
+          "rounding_error_s": 0.01333333333333342
+        },
+        {
+          "name": "right_support",
+          "time_s": 1.1333333333333333,
+          "frame25": 28,
+          "rounding_error_s": -0.013333333333333197
+        },
+        {
+          "name": "flight",
+          "time_s": 1.2666666666666666,
+          "frame25": 32,
+          "rounding_error_s": 0.01333333333333342
+        }
+      ]
+    },
+    "run_forward_fast": {
+      "source_id": "230418/run_loop_180_R_001__A332.bvh",
+      "window_start_s": 0.0,
+      "window_start25": 0,
+      "phases": [
+        {
+          "name": "left_support",
+          "time_s": 1.7666666666666666,
+          "frame25": 44,
+          "rounding_error_s": -0.006666666666666599
+        },
+        {
+          "name": "right_support",
+          "time_s": 0.13333333333333333,
+          "frame25": 3,
+          "rounding_error_s": -0.013333333333333336
+        },
+        {
+          "name": "flight",
+          "time_s": 0.26666666666666666,
+          "frame25": 7,
+          "rounding_error_s": 0.013333333333333364
+        }
+      ]
+    },
+    "walk_left_medium": {
+      "source_id": "220721/walk_sideway_090_loop_001__A035.bvh",
+      "window_start_s": 5.0,
+      "window_start25": 125,
+      "phases": [
+        {
+          "name": "double_support",
+          "time_s": 5.5,
+          "frame25": 138,
+          "rounding_error_s": 0.019999999999999574
+        },
+        {
+          "name": "left_support",
+          "time_s": 5.8,
+          "frame25": 145,
+          "rounding_error_s": 0.0
+        },
+        {
+          "name": "right_support",
+          "time_s": 6.466666666666667,
+          "frame25": 162,
+          "rounding_error_s": 0.013333333333333641
+        }
+      ]
+    },
+    "walk_right_medium": {
+      "source_id": "230905/walk_ff_loop_270_R_slow_001__A445.bvh",
+      "window_start_s": 8.0,
+      "window_start25": 200,
+      "phases": [
+        {
+          "name": "double_support",
+          "time_s": 9.9,
+          "frame25": 248,
+          "rounding_error_s": 0.019999999999999574
+        },
+        {
+          "name": "left_support",
+          "time_s": 9.566666666666666,
+          "frame25": 239,
+          "rounding_error_s": -0.0066666666666659324
+        },
+        {
+          "name": "right_support",
+          "time_s": 8.166666666666666,
+          "frame25": 204,
+          "rounding_error_s": -0.0066666666666659324
+        }
+      ]
+    },
+    "walk_forward_left_medium": {
+      "source_id": "220728/walk_sideway_135_loop_001__A042.bvh",
+      "window_start_s": 5.0,
+      "window_start25": 125,
+      "phases": [
+        {
+          "name": "left_support",
+          "time_s": 7.0,
+          "frame25": 175,
+          "rounding_error_s": 0.0
+        },
+        {
+          "name": "right_support",
+          "time_s": 6.333333333333333,
+          "frame25": 158,
+          "rounding_error_s": -0.013333333333332753
+        }
+      ]
+    },
+    "walk_forward_right_medium": {
+      "source_id": "230313/walk_ff_loop_225_R_002__A266.bvh",
+      "window_start_s": 1.0,
+      "window_start25": 25,
+      "phases": [
+        {
+          "name": "left_support",
+          "time_s": 2.066666666666667,
+          "frame25": 52,
+          "rounding_error_s": 0.013333333333333197
+        },
+        {
+          "name": "right_support",
+          "time_s": 2.433333333333333,
+          "frame25": 61,
+          "rounding_error_s": 0.006666666666666821
+        }
+      ]
+    },
+    "walk_forward_slow": {
+      "source_id": "230905/walk_ff_loop_180_R_slow_001__A446.bvh",
+      "window_start_s": 1.0,
+      "window_start25": 25,
+      "phases": [
+        {
+          "name": "double_support",
+          "time_s": 1.4666666666666666,
+          "frame25": 37,
+          "rounding_error_s": 0.01333333333333342
+        },
+        {
+          "name": "left_support",
+          "time_s": 1.8333333333333333,
+          "frame25": 46,
+          "rounding_error_s": 0.006666666666666821
+        },
+        {
+          "name": "right_support",
+          "time_s": 1.1666666666666667,
+          "frame25": 29,
+          "rounding_error_s": -0.006666666666666821
+        }
+      ]
+    },
+    "walk_backward_slow": {
+      "source_id": "230905/walk_ff_loop_360_R_very_slow_001__A444.bvh",
+      "window_start_s": 14.0,
+      "window_start25": 350,
+      "phases": [
+        {
+          "name": "double_support",
+          "time_s": 14.966666666666667,
+          "frame25": 374,
+          "rounding_error_s": -0.0066666666666659324
+        },
+        {
+          "name": "left_support",
+          "time_s": 14.466666666666667,
+          "frame25": 362,
+          "rounding_error_s": 0.013333333333333641
+        },
+        {
+          "name": "right_support",
+          "time_s": 15.933333333333334,
+          "frame25": 398,
+          "rounding_error_s": -0.013333333333333641
+        }
+      ]
+    },
+    "walk_backward_medium": {
+      "source_id": "230308/walk_ff_loop_360_R_003__A257.bvh",
+      "window_start_s": 4.0,
+      "window_start25": 100,
+      "phases": [
+        {
+          "name": "double_support",
+          "time_s": 4.133333333333334,
+          "frame25": 103,
+          "rounding_error_s": -0.013333333333333641
+        },
+        {
+          "name": "left_support",
+          "time_s": 4.766666666666667,
+          "frame25": 119,
+          "rounding_error_s": -0.006666666666666821
+        },
+        {
+          "name": "right_support",
+          "time_s": 5.133333333333334,
+          "frame25": 128,
+          "rounding_error_s": -0.013333333333333641
+        }
+      ]
+    },
+    "turn_left": {
+      "source_id": "220705/Step_Rotate_Reaction_Idle_0135_001__A018.bvh",
+      "phases": [
+        {
+          "name": "turn",
+          "frame25": 460
+        }
+      ],
+      "note": "Matched mirrored source; G1 measured yaw about +/-0.55 rad/s, translation <0.01 m/s"
+    },
+    "turn_right": {
+      "source_id": "220705/Step_Rotate_Reaction_Idle_0135_001__A018_M.bvh",
+      "phases": [
+        {
+          "name": "turn",
+          "frame25": 460
+        }
+      ],
+      "note": "Matched mirrored source; G1 measured yaw about +/-0.55 rad/s, translation <0.01 m/s"
+    }
+  }
+}
