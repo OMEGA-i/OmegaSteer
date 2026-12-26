@@ -1,8 +1,8 @@
-# Joystick release candidate
+# Joystick releases
 
-This source snapshot starts from `4664a0d0cdf9bc9aa59b5092375d4701f63416ee`. The separately developed G1 research checkout used for the website motion samples is `ee28815ed2d0a9580f60c4e382f2559f9786602b`. The release example runs on the candidate code. The research checkout additionally contains latent-planning experiments and changes to the primitive bank, conditioning, representation and inference implementation. Identical commands need not produce byte-identical outputs across these checkouts.
+This source snapshot starts from `4664a0d0cdf9bc9aa59b5092375d4701f63416ee`. The separately developed G1 research checkout used for the website motion samples is `ee28815ed2d0a9580f60c4e382f2559f9786602b`. The research checkout additionally contains latent-planning experiments and changes to the primitive bank, conditioning, representation and inference implementation. Identical commands need not produce byte-identical outputs across these checkouts.
 
-[Generate the G1 diagonal example](examples/g1-diagonal/README.md). The source tree contains no fitted model, feature shards, token sequences, private account keys or robot meshes. Obtaining the matching checkpoint and data bundle requires the owner's distribution channel. The optional SwanLab training integration accepts an explicit workspace through `SWANLAB_WORKSPACE`.
+[G1 checkpoints](https://github.com/OMEGA-i/Joystick/releases/tag/g1-webgpu-v1) and the [browser ONNX model](https://github.com/OMEGA-i/Joystick/releases/tag/g1-webgpu-mixed-v1) are separate release assets. [Offline reference generation](pages/tools/joystick/README.md#reproduce-the-reference) requires matching training features, robot XML and checkpoints. The [browser viewer](pages/) includes display meshes and recorded samples. The optional SwanLab training integration accepts an explicit workspace through `SWANLAB_WORKSPACE`.
 
 ## Source and dependency notices
 
