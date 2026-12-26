@@ -1,5 +1,5 @@
 import {defineConfig} from "astro/config";
 export default defineConfig({
-  site:"https://omega-i.github.io", base:"/Joystick/", trailingSlash:"always",
+  site:"https://omega-i.github.io", base:"/OmegaSteer/", trailingSlash:"always",
   devToolbar:{enabled:false}, vite:{worker:{format:"es"}}
 });

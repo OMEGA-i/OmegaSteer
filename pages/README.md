@@ -1,6 +1,6 @@
-# Joystick on GitHub Pages
+# Ω-Steer on GitHub Pages
 
-[English](https://omega-i.github.io/Joystick/) · [中文](https://omega-i.github.io/Joystick/zh/) · [Report 05](https://omega-i.github.io/en/reports/joystick/)
+[English](https://omega-i.github.io/OmegaSteer/) · [中文](https://omega-i.github.io/OmegaSteer/zh/) · [Report 05](https://omega-i.github.io/en/reports/omega-steer/)
 
 The static viewer uses ONNX Runtime Web and Three.js. The Python GPU service in ../web remains independent. Use Node 24 and Python 3.12. From this directory run the following commands to reproduce the Pages build.
 
@@ -9,7 +9,7 @@ npm ci
 npm test
 npm run build
 d=dist/models/joystick-mixed-v1
-gh release download g1-webgpu-mixed-v1 -R OMEGA-i/Joystick -p signature.json -p joystick.onnx.gz -D "$d"
+gh release download g1-webgpu-mixed-v1 -R OMEGA-i/OmegaSteer -p signature.json -p joystick.onnx.gz -D "$d"
 (cd "$d" && sha256sum -c ../../../tools/joystick/browser.sha256)
 python -m pip install onnx==1.24.0
 python tools/joystick/stream_graph.py "$d"

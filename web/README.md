@@ -1,4 +1,4 @@
-# Joystick Motion Studio
+# Ω-Steer Motion Studio
 
 SuperMimicKit-inspired light 3D viewport, glass controls and playback dock.
 Four embodiments, source motion library, 25 FPS playback/scrubbing, world-frame
@@ -23,7 +23,7 @@ for completed G1, A3 and SIH2300 runs. The generate button submits vx/vy to
 `/api/generate`. One CPU worker at a time loads root/pose best checkpoints and
 the tokenizer bound to pose, validates the feature/XML contract, and generates
 one 25 FPS kinematic segment using SONIC primitive conditions at a 64-frame horizon.
-The runs directory must be the deployed Joystick artifact tree with prepared
+The runs directory must be the deployed Ω-Steer artifact tree with prepared
 features and the matching XML paths in its preparation receipts.
 
 The default view uses the authoritative XML visual mesh/materials (G1/A3) or XML physical geoms where no separate visual layer exists (SIH2300). Compiled MuJoCo mesh coordinates and geom transforms are preserved; every body follows FK translation and quaternion SLERP. Robot appearance is always enabled; no skeleton-display option is exposed. Binary meshes are shared per robot and gzip-compressed in transit.

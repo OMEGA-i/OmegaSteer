@@ -4,18 +4,18 @@ Train a separate FSQ tokenizer, root generator and pose generator for each human
 
 ## Time and data contract
 
-- Source retarget motion: 50 Hz. Joystick features/output: **25 FPS**.
+- Source retarget motion: 50 Hz. Ω-Steer features/output: **25 FPS**.
 - Training selects `state[::2]` and recomputes FK/feature velocities at 25 FPS.
 - Policy references use absolute timestamps every 20 ms, linear root/hinge
   interpolation and quaternion SLERP. Velocities use seconds, never frame units.
-- Joystick invocation cadence is independent of output sampling rate. Rolling
+- Ω-Steer invocation cadence is independent of output sampling rate. Rolling
   references must retain a continuous clock and be stitched before policy sampling.
 - The 64-frame window now covers 2.56 s, crop 900 frames covers 36 s. This is an
   explicit 25 FPS temporal recipe, not equivalent to a 30 FPS checkpoint.
 - XML hash, ordered joints, motion hashes, feature statistics, FPS and embodiment
   are bound to artifacts. 30 FPS features and checkpoints are not valid inputs.
 - Preserve the agreed source-motion train/validation mapping across all robots;
-  retain SuperMimicKit test/excluded membership. Train statistics use train only.
+  retain Ω-Tracker test/excluded membership. Train statistics use train only.
   `--split-reference` supplies that immutable mapping; no SOMA runtime is needed.
 
 ## Recipe
@@ -59,7 +59,7 @@ launcher; individual pipelines can be run with `python -m joystick.pipeline`.
 
 Local logs are durable `scalars.jsonl`, Lightning CSV, `audit.json`,
 `throughput.json`, and final `evaluation.json`. SwanLab publishes these scalar
-records to the workspace selected by `SWANLAB_WORKSPACE` (project `Joystick`), using separate robot/stage experiment names.
+records to the workspace selected by `SWANLAB_WORKSPACE` (project `Ω-Steer`), using separate robot/stage experiment names.
 The resume receipt preserves the cloud ID and file cursor. Credentials are only
 read from `--key-file`, never committed. A cloud sync failure fails the pipeline
 instead of silently discarding logs.

@@ -4,9 +4,9 @@ For the current streaming viewer and deployment use [the Pages build instruction
 
 ## Reproduce the reference
 
-Use the Joystick checkout at commit `ee28815ed2d0a9580f60c4e382f2559f9786602b` with its pinned Torch environment. Set `BASE` to a directory containing `datasets/bones-seed-25fps/g1` and `runs/g1/fsq100k_25fps`, `XML` to the matching G1 XML and `OUTPUT` to a fresh output directory. The input paths may be read-only links.
+Use the Ω-Steer checkout at commit `ee28815ed2d0a9580f60c4e382f2559f9786602b` with its pinned Torch environment. Set `BASE` to a directory containing `datasets/bones-seed-25fps/g1` and `runs/g1/fsq100k_25fps`, `XML` to the matching G1 XML and `OUTPUT` to a fresh output directory. The input paths may be read-only links.
 
-From the Joystick checkout, run each of the five commands below with its own output directory. Keep the same initial source and seed for all five. Use `--device cpu` for export parity. The public recordings used the same entry point on L20 CUDA.
+From the Ω-Steer checkout, run each of the five commands below with its own output directory. Keep the same initial source and seed for all five. Use `--device cpu` for export parity. The public recordings used the same entry point on L20 CUDA.
 
 ```sh
 python tools/offline_generation.py --robot g1 --base "$BASE" --xml "$XML" \
@@ -27,7 +27,7 @@ python tools/offline_generation.py --robot g1 --base "$BASE" --xml "$XML" \
 
 ## Export and check
 
-Use an isolated environment based on the original Joystick checkout and add `onnx==1.23.2` and `onnxruntime==1.32.0`. Set `SITE_TOOLS` to this directory. From the pinned checkout, run
+Use an isolated environment based on the original Ω-Steer checkout and add `onnx==1.23.2` and `onnxruntime==1.32.0`. Set `SITE_TOOLS` to this directory. From the pinned checkout, run
 
 ```sh
 python "$SITE_TOOLS/export_onnx.py" . "$OUTPUT/model" -- \

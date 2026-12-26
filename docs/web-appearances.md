@@ -6,8 +6,8 @@ metrics or playback time. Other embodiments use their native MJCF appearance.
 
 `tools/export_web_skins.py` publishes standalone assets from OmegaPlayground's
 checksummed `artifacts/skins/soma23/{ue4_mannequin,ue5_manny}` bundles. It uses
-OmegaPlayground's authored-bind calibration at export time and records the mapper
-and skin hashes. OmegaPlayground is not a serving/runtime dependency. Export
+Ω-Playground's authored-bind calibration at export time and records the mapper
+and skin hashes. Ω-Playground is not a serving/runtime dependency. Export
 against the exact current SIH2300 XML; mismatched motion XML hashes are rejected.
 
 The browser evaluates the calibrated hierarchy with the physical-to-authored rest

@@ -2,7 +2,7 @@ import {expect,test} from "@playwright/test";
 test("recorded Joystick commands preserve their identity when inputs change", async ({
   page,
 }) => {
-  await page.goto("/Joystick/");
+  await page.goto("/OmegaSteer/");
   await page.locator(".recordings summary").click();
   const preset = page.locator("[data-preset]");
   await expect(page.locator("[data-status]")).toContainText("0.8 / 0.25");

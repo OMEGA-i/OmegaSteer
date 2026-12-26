@@ -25,10 +25,10 @@ try{
     const browser=await chromium.launch({channel:'chrome'});
     try{
       const page=await browser.newPage();
-      await page.goto(origin+'/Joystick/joystick/samples.json');
+      await page.goto(origin+'/OmegaSteer/joystick/samples.json');
       await page.evaluate(async url=>{
-        const {createGenerator}=await import('/Joystick/src/joystick/infer.js');
-        window.names=(await fetch('/Joystick/joystick/samples.json').then(r=>r.json())).jointNames;
+        const {createGenerator}=await import('/OmegaSteer/src/joystick/infer.js');
+        window.names=(await fetch('/OmegaSteer/joystick/samples.json').then(r=>r.json())).jointNames;
         window.generate=await createGenerator(url,window.names,()=>{});
       },endpoint+'/'+model+'/signature.json');
       const rows=[];

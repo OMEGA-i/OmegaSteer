@@ -5,15 +5,15 @@ import { once } from 'node:events';
 const browser=await chromium.launch({channel:'chrome'});
 try {
   const page=await browser.newPage({viewport:{width:1920,height:1080}});
-  await page.goto(new URL('/Joystick/joystick/samples.json',process.argv[2]).href);
+  await page.goto(new URL('/OmegaSteer/joystick/samples.json',process.argv[2]).href);
   const samples=await page.evaluate(async()=>{
-    const {createScene}=await import('/Joystick/src/joystick/scene.js');
+    const {createScene}=await import('/OmegaSteer/src/joystick/scene.js');
     document.body.innerHTML='<main style="width:1920px;height:1080px"></main>';
-    const manifest=await (await fetch('/Joystick/joystick/samples.json')).json();
+    const manifest=await (await fetch('/OmegaSteer/joystick/samples.json')).json();
     const scene=await createScene(document.querySelector('main'),manifest.jointNames);
     window.loadClip=async(id,body)=>{
       const sample=manifest.samples.find(s=>s.id===id);
-      const load=async(ext,scale)=>Float32Array.from(new Int16Array(await (await fetch('/Joystick/joystick/'+id+ext)).arrayBuffer()),n=>n/scale);
+      const load=async(ext,scale)=>Float32Array.from(new Int16Array(await (await fetch('/OmegaSteer/joystick/'+id+ext)).arrayBuffer()),n=>n/scale);
       scene.setMotion({positions:await load('.bin',1000),quaternions:await load('.quat',32767)},sample.frames,sample.velocity,id);
       await scene.setAvatar(body==='a3'?id:null);
     };

@@ -1,4 +1,4 @@
-name: Publish Joystick Demo
+name: Publish OmegaSteer Demo
 on:
   workflow_dispatch:
   push:
@@ -9,7 +9,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: joystick-pages
+  group: omegasteer-pages
   cancel-in-progress: false
 jobs:
   deploy:
@@ -36,7 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           d=dist/models/joystick-mixed-v1
-          gh release download g1-webgpu-mixed-v1 --repo OMEGA-i/Joystick --pattern joystick.onnx.gz --pattern signature.json --dir "$d"
+          gh release download g1-webgpu-mixed-v1 --repo OMEGA-i/OmegaSteer --pattern joystick.onnx.gz --pattern signature.json --dir "$d"
           (cd "$d" && sha256sum -c ../../../tools/joystick/browser.sha256)
           python -m pip install onnx==1.24.0
           python tools/joystick/stream_graph.py "$d"

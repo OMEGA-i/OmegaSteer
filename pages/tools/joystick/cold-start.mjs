@@ -6,7 +6,7 @@ const [origin,output,delivery]=process.argv.slice(2);
 const browser=await chromium.launch({channel:'chrome'});
 try {
   const page=await browser.newPage({viewport:{width:1280,height:800}});
-  await page.goto(new URL('/Joystick/'+(delivery?'?delivery='+delivery:''),origin).href);
+  await page.goto(new URL('/OmegaSteer/'+(delivery?'?delivery='+delivery:''),origin).href);
   page.on('requestfailed',r=>console.error('Request failed',r.url(),r.failure()?.errorText));
   page.on('response',r=>{if(r.status()>=400) console.error(r.status(),r.url());});
   const studio=page.locator('[data-joystick]');

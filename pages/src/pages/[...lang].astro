@@ -5,13 +5,13 @@ const zh=Astro.params.lang==="zh",lang=zh?"zh":"en";
 ---
 <!doctype html>
 <html lang={lang}>
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Joystick · OMEGA</title></head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Ω-Steer · OMEGA</title></head>
 <body>
 <header><a class="brand" href={`https://omega-i.github.io/${lang}/`}>OMEGA</a>
-<nav><a href={`https://omega-i.github.io/${lang}/reports/joystick/`}>{zh?"报告 05":"Report 05"} ↗</a>
-<a href="https://github.com/OMEGA-i/Joystick">GitHub ↗</a>
+<nav><a href={`https://omega-i.github.io/${lang}/reports/omega-steer/`}>{zh?"报告 05":"Report 05"} ↗</a>
+<a href="https://github.com/OMEGA-i/OmegaSteer">GitHub ↗</a>
 <a href={import.meta.env.BASE_URL+(zh?"":"zh/")}>{zh?"EN":"中文"}</a></nav></header>
-<main><h1>Joystick</h1>
+<main><h1>Ω-Steer</h1>
 <p>{zh?"点击「开始连续控制」，用摇杆或 WASD 控制 G1。动作在本机生成。":"Start streaming, then steer G1 with the pad or WASD. Motion is generated on your device."}</p>
 <Joystick lang={lang}/></main>
 </body></html>

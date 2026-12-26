@@ -26,7 +26,7 @@ try {
   );
   await page.goto(new URL("/__capture", origin).href);
   await page.evaluate(async ({avatar,stage}) => {
-    const { createScene } = await import("/Joystick/src/joystick/scene.js");
+    const { createScene } = await import("/OmegaSteer/src/joystick/scene.js");
     document.documentElement.removeAttribute("class");
     document.documentElement.style.cssText = "margin:0;";
     document.body.replaceChildren();
@@ -34,7 +34,7 @@ try {
     const el = document.createElement("div");
     el.style.cssText = "position:fixed;inset:0;margin:0;";
     document.body.append(el);
-    const manifest = await (await fetch("/Joystick/joystick/samples.json")).json();
+    const manifest = await (await fetch("/OmegaSteer/joystick/samples.json")).json();
     const scene = await createScene(el, manifest.jointNames);
     window.scene = scene;
     window.el = el;
@@ -42,7 +42,7 @@ try {
       const get = async (end, scale) =>
         Float32Array.from(
           new Int16Array(
-            await (await fetch("/Joystick/joystick/" + s.id + end)).arrayBuffer(),
+            await (await fetch("/OmegaSteer/joystick/" + s.id + end)).arrayBuffer(),
           ),
           (x) => x / scale,
         );
