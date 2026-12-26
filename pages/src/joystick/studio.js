@@ -310,7 +310,7 @@ export async function mountJoystick(host) {
         if(id!==epoch)return;
         const model=await (loading??=createGenerator(live,manifest.jointNames,(stage,n,total)=>{
           if(!running||loadingEngine(stage))return;
-          if(running)showStatus(stage==="download"?t("Loading ","加载中 ")+Math.round(n*100/total)+"%":t("Compiling…","编译中…"));
+          if(running)showStatus(stage==="download"?t("Loading ","加载中 ")+(n/1048576).toFixed(1)+" / "+Math.ceil(total/1048576)+" MiB":t("Compiling…","编译中…"));
         }).finally(()=>{loading=null}));
         generate=model;
         if(id!==epoch)return;

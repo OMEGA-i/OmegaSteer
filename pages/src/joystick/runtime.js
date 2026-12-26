@@ -39,19 +39,47 @@ export async function createGenerator(manifestUrl, jointNames, progress,backend=
       const pending=[], controller=new AbortController();
       clock.networkStart=performance.now();
       async function fetchPart(i) {
-        const response=await fetch(new URL(source.parts[i],base),{
-          signal:AbortSignal.any([controller.signal,AbortSignal.timeout(300000)]),
-        });
-        if(!response.ok)throw Error("MODEL");
-        const bytes=new Uint8Array(await response.arrayBuffer());
+        // A slow transfer should time out only when it stops making progress.
+        const partController=new AbortController();
+        let timer;
+        function arm(){
+          clearTimeout(timer);
+          timer=setTimeout(()=>partController.abort(Error("Model download stalled")),120000);
+        }
+        const chunks=[];
+        let size=0;
+        arm();
+        try{
+          const response=await fetch(new URL(source.parts[i],base),{
+            signal:AbortSignal.any([controller.signal,partController.signal]),
+          });
+          if(!response.ok||!response.body)throw Error("Model part "+i+" HTTP "+response.status);
+          const reader=response.body.getReader();
+          for(;;){
+            const {done,value}=await reader.read();
+            if(done)break;
+            arm();
+            chunks.push(value);
+            size+=value.length;
+            received+=value.length;
+            if(received>spec.transferBytes)throw Error("MODEL_LENGTH");
+            const now=performance.now();
+            if(!clock.lastProgress || now-clock.lastProgress>150 || received===spec.transferBytes){
+              progress("download",received,spec.transferBytes);
+              clock.lastProgress=now;
+            }
+          }
+        } finally {clearTimeout(timer)}
+        const bytes=new Uint8Array(size);
+        let cursor=0;
+        for(const chunk of chunks){bytes.set(chunk,cursor);cursor+=chunk.length}
         clock.lastNetworkByte=performance.now();
         if(source.hashes){
           const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
           const hex=Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("");
           if(hex!==source.hashes[i])throw Error("MODEL_DIGEST");
         }
-        received+=bytes.length;
-        progress("download",received,spec.transferBytes);
+
         return bytes;
       }
       const compressed=new ReadableStream({
