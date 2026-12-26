@@ -1,5 +1,17 @@
 # Joystick
 
+Turn a desired velocity into a whole-body motion reference for a humanoid. Joystick plans the root path and generates joint poses at 25 Hz for a whole-body controller to track.
+
+**[Try the interactive demo](https://omega-i.github.io/Joystick/)** · [Watch the 12-second film](https://omega-i.github.io/joystick/studio.mp4) · [Read Report 05](https://omega-i.github.io/en/reports/joystick/) · [中文演示](https://omega-i.github.io/Joystick/zh/)
+
+[![Diagonal walking in the interactive viewer, with commanded direction, generated path and root speed](docs/joystick-studio.webp)](https://omega-i.github.io/Joystick/)
+
+Select **Start streaming**. Use WASD to move relative to the humanoid and Q/E to steer the displayed reference. The first run downloads about 225 MiB. The viewer prefers WebGPU and can run on a CPU via WebAssembly. Recorded examples work without the model.
+
+The [GitHub Pages demo](pages/) runs G1 inference in the browser. A3 playback uses retargeted motion. The [Python-backed studio](web/) supports native streaming with server-side checkpoints.
+
+## Reproduce the motion
+
 [Reproduce the G1 diagonal example](examples/g1-diagonal/README.md) · [Release candidate and dependencies](RELEASE.md)
 
 Independent embodiment-specific **G1Joystick, A3Joystick and SIH2300Joystick**.

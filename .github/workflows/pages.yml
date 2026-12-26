@@ -1,0 +1,55 @@
+name: Publish Joystick Demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['pages/**', '.github/workflows/pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: joystick-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pages/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Run Joystick tests before deployment
+        working-directory: .
+        run: uv run --frozen pytest -q
+      - run: npm ci && npm test && npm run build
+      - name: Prepare streaming graph from verified G1 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=dist/models/joystick-mixed-v1
+          gh release download g1-webgpu-mixed-v1 --repo OMEGA-i/Joystick --pattern joystick.onnx.gz --pattern signature.json --dir "$d"
+          (cd "$d" && sha256sum -c ../../../tools/joystick/browser.sha256)
+          python -m pip install onnx==1.24.0
+          python tools/joystick/stream_graph.py "$d"
+          python tools/joystick/stage.py "$d"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages/dist
+      - uses: actions/deploy-pages@v4
+        id: publish

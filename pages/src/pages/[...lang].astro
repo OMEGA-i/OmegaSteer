@@ -1,0 +1,27 @@
+---
+import Joystick from "../components/Joystick.astro";
+export function getStaticPaths(){return [{params:{lang:undefined}},{params:{lang:"zh"}}]}
+const zh=Astro.params.lang==="zh",lang=zh?"zh":"en";
+---
+<!doctype html>
+<html lang={lang}>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Joystick · OMEGA</title></head>
+<body>
+<header><a class="brand" href={`https://omega-i.github.io/${lang}/`}>OMEGA</a>
+<nav><a href={`https://omega-i.github.io/${lang}/reports/joystick/`}>{zh?"报告 05":"Report 05"} ↗</a>
+<a href="https://github.com/OMEGA-i/Joystick">GitHub ↗</a>
+<a href={import.meta.env.BASE_URL+(zh?"":"zh/")}>{zh?"EN":"中文"}</a></nav></header>
+<main><h1>Joystick</h1>
+<p>{zh?"点击「开始连续控制」，用摇杆或 WASD 控制 G1。动作在本机生成。":"Start streaming, then steer G1 with the pad or WASD. Motion is generated on your device."}</p>
+<Joystick lang={lang}/></main>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}
+body{--font:system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace;background:#f5f8fc;color:#0a1629;font:16px/1.5 var(--font);max-width:1520px;margin:auto;padding:0 clamp(12px,4vw,64px)}
+header,nav{display:flex;align-items:center;gap:clamp(10px,2vw,28px)}
+header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #ccd6e1;font-size:clamp(12px,1.4vw,16px)}
+.brand{font-weight:850;letter-spacing:.06em}
+a{text-decoration:none;color:inherit}a:hover{color:#2875c9}
+h1{font-size:clamp(38px,4vw,62px);line-height:1.1;letter-spacing:-.05em;margin:28px 0 8px}
+main>p{margin:0;color:#486079}
+</style>
