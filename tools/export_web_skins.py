@@ -12,7 +12,7 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from joystick.web_appearance import publish
+from omega_steer.web_appearance import publish
 
 
 def export(playground, xml, output):

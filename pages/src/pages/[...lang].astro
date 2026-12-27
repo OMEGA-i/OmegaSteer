@@ -1,5 +1,5 @@
 ---
-import Joystick from "../components/Joystick.astro";
+import Steer from "../components/Steer.astro";
 export function getStaticPaths(){return [{params:{lang:undefined}},{params:{lang:"zh"}}]}
 const zh=Astro.params.lang==="zh",lang=zh?"zh":"en";
 ---
@@ -13,7 +13,7 @@ const zh=Astro.params.lang==="zh",lang=zh?"zh":"en";
 <a href={import.meta.env.BASE_URL+(zh?"":"zh/")}>{zh?"EN":"中文"}</a></nav></header>
 <main><h1>Ω-Steer</h1>
 <p>{zh?"点击「开始连续控制」，用摇杆或 WASD 控制 G1。动作在本机生成。":"Start streaming, then steer G1 with the pad or WASD. Motion is generated on your device."}</p>
-<Joystick lang={lang}/></main>
+<Steer lang={lang}/></main>
 </body></html>
 <style is:global>
 *{box-sizing:border-box}

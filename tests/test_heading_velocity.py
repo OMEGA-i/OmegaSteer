@@ -1,6 +1,6 @@
 import math
 import torch
-from joystick.primitive_conditions import integrate_heading_velocity
+from omega_steer.primitive_conditions import integrate_heading_velocity
 
 
 def path(v, heading, w=0.):

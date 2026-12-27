@@ -1,6 +1,6 @@
 from pathlib import Path
-from joystick.pipeline import training_command
-from joystick.source import activate
+from omega_steer.pipeline import training_command
+from omega_steer.source import activate
 from omegaconf import OmegaConf
 
 def test_stages_keep_recipe_and_pose_freezes_own_tokenizer(tmp_path):
@@ -20,6 +20,6 @@ def test_stages_keep_recipe_and_pose_freezes_own_tokenizer(tmp_path):
 
 def test_vq_is_rejected_before_model_construction():
     import pytest
-    from joystick.train import build_model
+    from omega_steer.train import build_model
     with pytest.raises(ValueError, match='FSQ only'):
         build_model(None, 'tokenizer', None, 10, quantizer='vq')

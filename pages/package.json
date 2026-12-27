@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test tools/joystick/rolling.test.mjs"
+    "test": "node --test tools/steer/rolling.test.mjs"
   },
   "type": "module",
   "dependencies": {

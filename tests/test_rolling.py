@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from joystick.rolling import goal_frame_indices, terminal_velocity
+from omega_steer.rolling import goal_frame_indices, terminal_velocity
 
 
 def test_short_horizon_target_timestamps():
@@ -28,7 +28,7 @@ def test_rolling_context_has_no_duplicate_released_frames():
 
 
 def test_shared_source_phase_and_terminal_derivative_frame():
-    from joystick.rolling import source_window_bounds
+    from omega_steer.rolling import source_window_bounds
     windows = [source_window_bounds(0, i, 644) for i in range(10)]
     assert windows[0] == (0, 65)
     assert windows[-1] == (180, 245)

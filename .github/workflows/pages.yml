@@ -35,12 +35,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          d=dist/models/joystick-mixed-v1
+          d=dist/models/steer-mixed-v1
           gh release download g1-webgpu-mixed-v1 --repo OMEGA-i/OmegaSteer --pattern joystick.onnx.gz --pattern signature.json --dir "$d"
-          (cd "$d" && sha256sum -c ../../../tools/joystick/browser.sha256)
+          (cd "$d" && sha256sum -c ../../../tools/steer/browser.sha256)
           python -m pip install onnx==1.24.0
-          python tools/joystick/stream_graph.py "$d"
-          python tools/joystick/stage.py "$d"
+          python tools/steer/stream_graph.py "$d"
+          python tools/steer/stage.py "$d"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -34,7 +34,7 @@ optimizer/scheduler are fresh. This is initialization, not a 30 FPS resume.
 ```sh
 uv sync --extra logging
 uv run pytest -q
-uv run python -m joystick.pipeline --help
+uv run python -m omega_steer.pipeline --help
 ```
 
 Run the per-embodiment pipeline on one exclusive GPU. It performs source FK and
@@ -54,8 +54,8 @@ The [Motion Studio web app](../web/README.md) previews source motions, displays 
 
 Supported embodiments share one environment and training implementation. Each
 has its own XML, feature statistics, tokenizer, generator weights, run directory
-and SwanLab stage IDs. `python -m joystick.fleet --help` describes the multi-GPU
-launcher; individual pipelines can be run with `python -m joystick.pipeline`.
+and SwanLab stage IDs. `python -m omega_steer.fleet --help` describes the multi-GPU
+launcher; individual pipelines can be run with `python -m omega_steer.pipeline`.
 
 Local logs are durable `scalars.jsonl`, Lightning CSV, `audit.json`,
 `throughput.json`, and final `evaluation.json`. SwanLab publishes these scalar
@@ -74,7 +74,7 @@ physical execution quality.
 Read-only checkpoint evaluation (all three stages, best or last):
 
 ```sh
-uv run python -m joystick.evaluate \
+uv run python -m omega_steer.evaluate \
   --checkpoint ./artifacts/g1/fsq100k_25fps/root/best.ckpt \
   --features ./artifacts/g1/full_features --xml /assets/g1/robot.xml \
   --output /evaluations/g1/root-best-middle --position middle

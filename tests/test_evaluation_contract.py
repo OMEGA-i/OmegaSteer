@@ -3,9 +3,9 @@ import json
 import numpy as np
 import pytest
 
-from joystick.data import FeatureDataset
-from joystick.evaluate import verify_contract
-from joystick.selection import sha256
+from omega_steer.data import FeatureDataset
+from omega_steer.evaluate import verify_contract
+from omega_steer.selection import sha256
 
 
 class IdentityRepresentation:

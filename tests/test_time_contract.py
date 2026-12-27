@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
-from joystick.resampling import downsample_training,sample_qpos
+from omega_steer.resampling import downsample_training,sample_qpos
 
 def test_exact_50_to_25_and_physical_time():
     source=np.arange(201)[:,None]*np.ones((1,8))

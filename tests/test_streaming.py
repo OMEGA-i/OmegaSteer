@@ -1,5 +1,5 @@
 import pytest
-import joystick.streaming as streaming
+import omega_steer.streaming as streaming
 
 class FakeResident:
     def __init__(self, robot, *args): self.robot=robot

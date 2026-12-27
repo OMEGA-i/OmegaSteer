@@ -2,7 +2,7 @@
 
 This source snapshot starts from `4664a0d0cdf9bc9aa59b5092375d4701f63416ee`. The separately developed G1 research checkout used for the website motion samples is `ee28815ed2d0a9580f60c4e382f2559f9786602b`. The research checkout additionally contains latent-planning experiments and changes to the primitive bank, conditioning, representation and inference implementation. Identical commands need not produce byte-identical outputs across these checkouts.
 
-[G1 checkpoints](https://github.com/OMEGA-i/OmegaSteer/releases/tag/g1-webgpu-v1) and the [browser ONNX model](https://github.com/OMEGA-i/OmegaSteer/releases/tag/g1-webgpu-mixed-v1) are separate release assets. [Offline reference generation](pages/tools/joystick/README.md#reproduce-the-reference) requires matching training features, robot XML and checkpoints. The [browser viewer](pages/) includes display meshes and recorded samples. The optional SwanLab training integration accepts an explicit workspace through `SWANLAB_WORKSPACE`.
+[G1 checkpoints](https://github.com/OMEGA-i/OmegaSteer/releases/tag/g1-webgpu-v1) and the [browser ONNX model](https://github.com/OMEGA-i/OmegaSteer/releases/tag/g1-webgpu-mixed-v1) are separate release assets. [Offline reference generation](pages/tools/steer/README.md#reproduce-the-reference) requires matching training features, robot XML and checkpoints. The [browser viewer](pages/) includes display meshes and recorded samples. The optional SwanLab training integration accepts an explicit workspace through `SWANLAB_WORKSPACE`.
 
 ## Source and dependency notices
 

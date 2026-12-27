@@ -212,7 +212,7 @@
     "file": "protomotions/utils/rotations.py",
     "symbol": "normalize",
     "upstream_file_sha256": "7930af586fc30eeae300cb273281385f79ca6b6016d7a190ea120fae84ad6cac",
-    "local_file": "src/joystick/vendor/protomotions_normalize.py"
+    "local_file": "src/omega_steer/vendor/protomotions_normalize.py"
   },
   "planner": "The 25 FPS robot planner and MotionBricks adapters are maintained in this source tree by OMEGA."
 }

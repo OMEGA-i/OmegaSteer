@@ -1,4 +1,4 @@
-from joystick.web_server import safe_file, status, handler
+from omega_steer.web_server import safe_file, status, handler
 from http.server import ThreadingHTTPServer
 from threading import Thread
 from urllib.request import urlopen
@@ -24,7 +24,7 @@ def test_read_only_status_and_paths(tmp_path):
 def test_http_allowlist(tmp_path):
     web=tmp_path/'web'; assets=tmp_path/'assets'
     web.mkdir(); assets.mkdir()
-    (web/'index.html').write_text('Joystick')
+    (web/'index.html').write_text('OmegaSteer')
     (assets/'library.json').write_text('{"motions":[{"file":"motion.json"}]}')
     (assets/'motion.json').write_text('{"fps":25}')
     (assets/'secret.key').write_text('not public')
@@ -32,7 +32,7 @@ def test_http_allowlist(tmp_path):
     worker=Thread(target=server.serve_forever,daemon=True);worker.start()
     base=f'http://127.0.0.1:{server.server_port}'
     try:
-        assert urlopen(base+'/').read()==b'Joystick'
+        assert urlopen(base+'/').read()==b'OmegaSteer'
         assert json.load(urlopen(base+'/motions/motion.json'))['fps']==25
         for path in ['/motions/secret.key','/../assets/secret.key','/api/stop']:
             try:
@@ -47,7 +47,7 @@ def test_http_allowlist(tmp_path):
 def test_compiled_appearance_mesh_and_primitives(tmp_path):
     import mujoco as mj
     import numpy as np
-    from joystick.web_appearance import export_appearance
+    from omega_steer.web_appearance import export_appearance
     model=mj.MjModel.from_xml_string('''<mujoco><asset><mesh name="tetra" vertex="0 0 0  1 0 0  0 1 0  0 0 1" face="0 2 1  0 1 3  0 3 2  1 2 3"/></asset><worldbody><body><freejoint/><geom type="mesh" mesh="tetra" contype="0" conaffinity="0" pos="1 2 3"/><geom type="sphere" size="0.1"/></body></worldbody></mujoco>''')
     name,files=export_appearance(model,'g1','hash',tmp_path)
     result=json.loads((tmp_path/name).read_text())

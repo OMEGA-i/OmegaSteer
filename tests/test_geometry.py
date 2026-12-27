@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 import mujoco as mj
-from joystick.representation import make_representation,full_body_motion,features
+from omega_steer.representation import make_representation,full_body_motion,features
 
 def test_fixed_visual_bodies_do_not_change_articulated_roundtrip(tmp_path):
     legs=[]
@@ -32,7 +32,7 @@ def test_fixed_visual_bodies_do_not_change_articulated_roundtrip(tmp_path):
     assert rep.fps==25
     # SONIC target alignment must replace both global displacement and local
     # velocity, while rotating pose geometry to the requested heading.
-    from joystick.primitive_conditions import align_target
+    from omega_steer.primitive_conditions import align_target
     prompt=x[:5,rep.dual_rep.indices['global_rep']][None]
     goal,local=align_target(rep,rep.dual_rep,prompt,torch.tensor([[[2.,1.,3.]]]),torch.tensor([0.,.3]))
     roots=goal[...,rep.indices['global_root_pos']]

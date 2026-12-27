@@ -12,7 +12,7 @@ p.add_argument('--staging', type=Path, required=True)
 p.add_argument('--target', type=Path, required=True)
 p.add_argument('--export-pid', type=int, required=True)
 a = p.parse_args()
-from joystick.coordinates import SIH_XML, validate_coordinates
+from omega_steer.coordinates import SIH_XML, validate_coordinates
 
 while not (a.staging / 'manifest.json').exists():
     if not Path(f'/proc/{a.export_pid}').exists():
@@ -34,7 +34,7 @@ for proc in Path('/proc').glob('[0-9]*/cmdline'):
         cmd = proc.read_bytes()
     except OSError:
         continue
-    if b'joystick.train' in cmd and str(a.target).encode() in cmd:
+    if b'omega_steer.train' in cmd and str(a.target).encode() in cmd:
         raise RuntimeError('Training still consumes old target; refusing replacement')
 backup = a.target.with_name(a.target.name + '-obsolete-replacing')
 assert not backup.exists()

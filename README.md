@@ -4,7 +4,7 @@
 
 **[Try the live demo](https://omega-i.github.io/OmegaSteer/)** · [中文演示](https://omega-i.github.io/OmegaSteer/zh/) · [Report 05](https://omega-i.github.io/en/reports/omega-steer/) · [G1 checkpoints](https://github.com/OMEGA-i/OmegaSteer/releases/tag/g1-webgpu-v1)
 
-[![Ω-Steer streaming G1 motion in the browser](docs/joystick-studio.webp)](https://omega-i.github.io/OmegaSteer/)
+[![Ω-Steer streaming G1 motion in the browser](docs/steer-studio.webp)](https://omega-i.github.io/OmegaSteer/)
 
 Select **Start streaming**. Use **W/S** to move forward or backward, **A/D** to sidestep and **Q/E** to turn the displayed reference. Directions follow the humanoid.
 

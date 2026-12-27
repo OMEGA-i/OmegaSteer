@@ -1,5 +1,5 @@
 import pytest
-from joystick.coordinates import FRAMES, SIH_XML, validate_coordinates
+from omega_steer.coordinates import FRAMES, SIH_XML, validate_coordinates
 
 
 def test_sih_requires_exact_asset_and_frames():

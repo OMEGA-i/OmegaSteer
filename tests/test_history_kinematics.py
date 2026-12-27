@@ -1,7 +1,7 @@
 import mujoco as mj
 import numpy as np
 
-from joystick.representation import _motion_model, full_body_motion
+from omega_steer.representation import _motion_model, full_body_motion
 
 
 def test_cached_history_matches_forward_and_reloads_changed_xml(tmp_path):

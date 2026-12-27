@@ -8,8 +8,8 @@ import subprocess
 import sys
 import tempfile
 import time
-from joystick.pipeline import save, training_command
-from joystick.selection import sha256
+from omega_steer.pipeline import save, training_command
+from omega_steer.selection import sha256
 
 
 def main():
@@ -33,10 +33,10 @@ def main():
     assert not subprocess.check_output(['nvidia-smi', '--query-compute-apps=pid', '--format=csv,noheader'], text=True).strip()
     os.environ['CUDA_VISIBLE_DEVICES'] = '0'
     os.environ['PYTORCH_ALLOC_CONF'] = 'expandable_segments:True'
-    os.environ['TMPDIR'] = tempfile.mkdtemp(prefix='joystick-pose-')
+    os.environ['TMPDIR'] = tempfile.mkdtemp(prefix='omega-steer-pose-')
     save(run / 'pose_dispatch.json', dict(host=os.uname().nodename, time=time.time(), tokenizer_sha256=done['checkpoint_sha256']))
     with (run / 'pose.log').open('a') as log, (run / 'pose_swanlab.log').open('a') as cloud:
-        sync = subprocess.Popen([sys.executable, '-m', 'joystick.swanlab_sync', '--run', str(dest), '--key-file', str(a.key_file), '--unlimited'], stdout=cloud, stderr=subprocess.STDOUT)
+        sync = subprocess.Popen([sys.executable, '-m', 'omega_steer.swanlab_sync', '--run', str(dest), '--key-file', str(a.key_file), '--unlimited'], stdout=cloud, stderr=subprocess.STDOUT)
         try:
             time.sleep(3)
             if sync.poll() is not None:

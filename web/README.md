@@ -6,9 +6,9 @@ root velocity plots, metric grid and read-only per-stage SwanLab status.
 
 ```sh
 cd web && npm ci && npm run build && cd ..
-uv run python -m joystick.web_export --robot g1 --xml /assets/g1/robot.xml \
+uv run python -m omega_steer.web_export --robot g1 --xml /assets/g1/robot.xml \
   --motion ./data/motion.npz --output ./artifacts/web --label 'Walking'
-uv run python -m joystick.web_server --assets ./artifacts/web --runs ./artifacts/runs --auth-file ./web-auth.json
+uv run python -m omega_steer.web_server --assets ./artifacts/web --runs ./artifacts/runs --auth-file ./web-auth.json
 ```
 
 Open http://127.0.0.1:8790 . Remote use: SSH forward port 8790; place behind an

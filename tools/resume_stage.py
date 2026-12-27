@@ -10,8 +10,8 @@ import sys
 import tempfile
 import time
 
-from joystick.pipeline import save, training_command
-from joystick.selection import sha256
+from omega_steer.pipeline import save, training_command
+from omega_steer.selection import sha256
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
         raise RuntimeError('GPU is occupied')
     os.environ['CUDA_VISIBLE_DEVICES'] = uuid
     os.environ['PYTORCH_ALLOC_CONF'] = 'expandable_segments:True'
-    os.environ['TMPDIR'] = tempfile.mkdtemp(prefix='joystick-')
+    os.environ['TMPDIR'] = tempfile.mkdtemp(prefix='omega-steer-')
     import torch
     torch.set_num_threads(4)
     ckpt = dest / 'last.ckpt'
@@ -72,7 +72,7 @@ def main():
     cmd = training_command(run.parent, run, xml, a.robot, a.stage, a.base / 'pretrained', features=features)
     print(json.dumps(dict(step=receipt['global_step'], command=cmd)), flush=True)
     with (run / f'{a.stage}_swanlab.log').open('a') as cloud, (run / f'{a.stage}.log').open('a') as log:
-        sync = subprocess.Popen([sys.executable, '-m', 'joystick.swanlab_sync', '--run', str(dest), '--key-file', str(a.key_file), '--unlimited'], stdout=cloud, stderr=subprocess.STDOUT)
+        sync = subprocess.Popen([sys.executable, '-m', 'omega_steer.swanlab_sync', '--run', str(dest), '--key-file', str(a.key_file), '--unlimited'], stdout=cloud, stderr=subprocess.STDOUT)
         try:
             time.sleep(3)
             if sync.poll() is not None:

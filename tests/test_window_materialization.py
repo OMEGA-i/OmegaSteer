@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from joystick.window_data import WindowFeatureDataset
+from omega_steer.window_data import WindowFeatureDataset
 
 
 def test_windows_exact_and_rng_unchanged(tmp_path):

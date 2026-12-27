@@ -57,7 +57,7 @@ def main():
     status('waiting_for_free_gpu')
     while subprocess.check_output(['nvidia-smi', '--query-compute-apps=pid', '--format=csv,noheader'], text=True).strip():
         time.sleep(30)
-    cmd = [sys.executable, '-u', '-m', 'joystick.pipeline', '--base', str(a.base),
+    cmd = [sys.executable, '-u', '-m', 'omega_steer.pipeline', '--base', str(a.base),
            '--xml', str(a.xml), '--selection', str(a.local / 'selection.jsonl'),
            '--split-reference', str(a.local / 'split_reference.jsonl'), '--features', str(a.local),
            '--pretrained', str(a.pretrained), '--key-file', str(a.key_file), '--embodiment', 'sih2300', '--gpu', '0']

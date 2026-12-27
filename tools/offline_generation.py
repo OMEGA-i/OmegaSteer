@@ -1,4 +1,4 @@
-"""Seeded best-checkpoint Joystick kinematic benchmark (no tracker/physics)."""
+"""Seeded best-checkpoint Ω-Steer kinematic benchmark (no tracker/physics)."""
 import argparse
 import json
 from pathlib import Path
@@ -7,13 +7,13 @@ import time
 import numpy as np
 import torch
 
-from joystick.evaluate import verify_contract
-from joystick.representation import make_representation
-from joystick.selection import sha256
-from joystick.source import activate
-from joystick.stable_geometry import install
-from joystick.train import build_model
-from joystick.rolling import DEFAULT_HORIZON, goal_frame_indices, source_window_bounds
+from omega_steer.evaluate import verify_contract
+from omega_steer.representation import make_representation
+from omega_steer.selection import sha256
+from omega_steer.source import activate
+from omega_steer.stable_geometry import install
+from omega_steer.train import build_model
+from omega_steer.rolling import DEFAULT_HORIZON, goal_frame_indices, source_window_bounds
 
 FPS = 25
 COMMANDS = {'forward': (.5, 0), 'backward': (-.3, 0), 'left': (0, .3), 'right': (0, -.3)}
@@ -203,7 +203,7 @@ def main():
                     local_context = dual.global_to_local(context, is_normalized=False, to_normalize=False, lengths=torch.tensor([4],device=a.device))
                     local_goal = dual.global_to_local(goal5, is_normalized=False, to_normalize=False, lengths=torch.tensor([5],device=a.device))[:, :4]
                     if a.condition_mode == 'sonic':
-                        from joystick.primitive_conditions import align_target
+                        from omega_steer.primitive_conditions import align_target
                         phases = [p for p in bank_receipt[a.category]['phases'] if p['name'] in ('left_support','right_support')]
                         phases = phases or bank_receipt[a.category]['phases']
                         selected_phase = phases[iteration % len(phases)]

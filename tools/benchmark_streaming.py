@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import numpy as np
-from joystick.streaming import StreamManager
+from omega_steer.streaming import StreamManager
 
 p=argparse.ArgumentParser()
 p.add_argument('--runs',type=Path,required=True)
