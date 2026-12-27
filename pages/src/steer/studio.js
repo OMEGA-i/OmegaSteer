@@ -1,6 +1,6 @@
 import { createScene, createVideoScene } from "./scene";
 
-import {stream,keyboardCommand} from "./rolling";
+import {stream,keyboardCommand,commandDirection} from "./rolling";
 export async function mountSteer(host) {
   const get = (key) => host.querySelector("[data-" + key + "]");
   const zh = host.dataset.lang === "zh";
@@ -124,11 +124,26 @@ export async function mountSteer(host) {
     };
     timer = requestAnimationFrame(tick);
   }
+  const labels={
+    idle:t("Idle","静止"),forward:t("Forward","前进"),backward:t("Backward","后退"),
+    left:t("Left","左移"),right:t("Right","右移"),
+    frontLeft:t("Front left","左前方"),frontRight:t("Front right","右前方"),
+    backLeft:t("Back left","左后方"),backRight:t("Back right","右后方"),
+    turnLeft:t("Turn left","左转"),turnRight:t("Turn right","右转")
+  };
+  function direction(){
+    const key=commandDirection(+vx.value,+vy.value,touchTurn||turn);
+    if(get("direction").textContent!==labels[key]) get("direction").textContent=labels[key];
+  }
+  get("guide").onchange=()=>get("view").dispatchEvent(new Event("guidechange"));
   function syncPad() {
     const x = Number(vx.value) || 0,
       y = Number(vy.value) || 0;
     pad.firstElementChild.style.left = 50 - 21 * y + "%";
     pad.firstElementChild.style.top = 50 - 21 * x + "%";
+    get("vector").setAttribute("x2",50-21*y);
+    get("vector").setAttribute("y2",50-21*x);
+    direction();
     const match = manifest?.samples.find(
       (s) => s.velocity[0] === x && s.velocity[1] === y,
     );
@@ -138,7 +153,8 @@ export async function mountSteer(host) {
     const r = pad.getBoundingClientRect();
     const x = (0.5 - (event.clientY - r.top) / r.height) * 4,
       y = (0.5 - (event.clientX - r.left) / r.width) * 4;
-    const factor = Math.max(1, Math.hypot(x, y) / 2);
+    const radius = Math.hypot(x,y);
+    const factor = radius < 0.06 ? Infinity : Math.max(1, radius / 2);
     vx.value = (x / factor).toFixed(2);
     vy.value = (y / factor).toFixed(2);
     syncPad();
@@ -228,7 +244,7 @@ export async function mountSteer(host) {
   preset.onchange = () => {
     const s = manifest?.samples.find((s) => s.id === preset.value);
     if (!s) return;
-    [vx.value, vy.value] = s.velocity.map(String);
+    [vx.value, vy.value] = s.velocity.map(n=>n.toFixed(2));
     syncPad();
     replay(s).catch(replayError);
   };
@@ -267,7 +283,7 @@ export async function mountSteer(host) {
     if(keys.has("w")||keys.has("s")||keys.has("a")||keys.has("d")||!pad.matches(":active")){
       vx.value=String(forward);vy.value=String(left);syncPad();
     }
-    turn=yaw;
+    turn=yaw;direction();
   }
   for(const event of ["keydown","keyup"])window.addEventListener(event,e=>{
     const k=e.key.toLowerCase();
@@ -277,8 +293,8 @@ export async function mountSteer(host) {
   });
   pad.onlostpointercapture=()=>{if(running){vx.value=vy.value="0";syncPad()}};
   for(const b of host.querySelectorAll("[data-turn]")){
-    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);touchTurn=Number(b.dataset.turn)};
-    b.onlostpointercapture=()=>{touchTurn=0};
+    b.onpointerdown=e=>{if(!running)return;b.setPointerCapture(e.pointerId);touchTurn=Number(b.dataset.turn);direction()};
+    b.onlostpointercapture=()=>{touchTurn=0;direction()};
   }
   window.addEventListener("blur",neutral);
   window.addEventListener("pagehide",finish);

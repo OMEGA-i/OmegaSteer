@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {contextFrom,planner,egoFrame,keyboardCommand} from "../../src/steer/rolling.js";
+import {contextFrom,planner,egoFrame,keyboardCommand,commandDirection} from "../../src/steer/rolling.js";
 
 test("rolling state recenters the last four committed frames",()=>{
   const states=new Float32Array(60*366);
@@ -50,4 +50,12 @@ test("ego controls follow a quarter turn in either direction",()=>{
     assert.deepEqual([...steer(make(3,0),0,.04).positions.slice(0,2)],[2,sign]);
     assert.deepEqual([...steer(make(3,1),0,.04).positions.slice(0,2)],[2-sign,sign]);
   }
+});
+
+test("ego command heading handles center, axis drift, all quadrants and yaw",()=>{
+  for(const [f,l,key] of [[0,0,"idle"],[.03,-.02,"idle"],[.8,.02,"forward"],[-1,.1,"backward"],
+    [.01,.8,"left"],[-.02,-.8,"right"],[.8,.25,"frontLeft"],[1,-1,"frontRight"],
+    [-1,1,"backLeft"],[-1,-1,"backRight"]]) assert.equal(commandDirection(f,l),key);
+  assert.equal(commandDirection(1,0,1),"turnLeft");
+  assert.equal(commandDirection(0,0,-1),"turnRight");
 });

@@ -140,3 +140,14 @@ export function stream(infer,input,draw,stats,fail){
   raf=requestAnimationFrame(tick);
   return ()=>{closed=true;cancelAnimationFrame(raf)};
 }
+
+// Classify the commanded velocity, independent of the camera and playback.
+export function commandDirection(forward,left,yaw=0){
+  if(yaw) return yaw>0?"turnLeft":"turnRight";
+  if(Math.hypot(forward,left)<0.06) return "idle";
+  const slope=Math.tan(Math.PI/12); // Within 15 degrees of an axis.
+  if(Math.abs(left)<=Math.abs(forward)*slope) return forward>0?"forward":"backward";
+  if(Math.abs(forward)<=Math.abs(left)*slope) return left>0?"left":"right";
+  if(forward>0) return left>0?"frontLeft":"frontRight";
+  return left>0?"backLeft":"backRight";
+}

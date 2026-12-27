@@ -153,7 +153,7 @@ export async function createScene(element, names) {
       heading = Math.atan2(motion.matrices[headingIndex*9+3],motion.matrices[headingIndex*9]);
     }
     const azimuth = ({orbit:1.0,front:0,side:Math.PI/2,top:1.57})[angle]-heading;
-    const scale=selectedClip?1.33:1;
+    const scale=selectedClip?1.33:.87;
     const dist=(angle==="top"?.15:3.65)*scale;
     const offset=new THREE.Vector3(Math.cos(azimuth)*dist,(angle==="top"?4.6:.62)*scale,Math.sin(azimuth)*dist);
     camera.position.copy(anchor).add(offset);
@@ -186,11 +186,19 @@ export async function createScene(element, names) {
     const end = start
       .clone()
       .addScaledVector(xyz(...velocity, 0), (count - 1) / fps);
-    trajectory.add(groundLine([start, end], commandColor, 0.009, true));
+    const guide=groundLine([start, end], commandColor, 0.009, true);
+    guide.visible=element.closest(".motion-lab")?.querySelector("[data-guide]")?.checked ?? false;
+    guide.name="command";
+    trajectory.add(guide);
     scene.add(trajectory);
     reset();
     draw(0);
   }
+  element.addEventListener("guidechange",()=>{
+    if(!trajectory)return;
+    trajectory.getObjectByName("command").visible=element.closest(".motion-lab").querySelector("[data-guide]").checked;
+    render();
+  });
   function draw(frame) {
     if (!motion) return;
     current = Math.max(0, Math.min(frames - 1, frame));

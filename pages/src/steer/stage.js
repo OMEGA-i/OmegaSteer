@@ -22,20 +22,16 @@ export function prepareStudio(scene, renderer) {
   rim.position.set(-2,2,-4);
   const pool=new T.PointLight(0x70eaff,12,9);
   scene.add(key,key.target,rim,pool,new T.HemisphereLight(0xf4fcff,0x5f8699,.6));
-  const floor=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshStandardMaterial({color:0x263546,roughness:.83,metalness:.19}));
+  const floor=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshStandardMaterial({color:0x18283b,roughness:.83,metalness:.19}));
   floor.rotation.x=-Math.PI/2;
   floor.position.y=-.005;
   floor.receiveShadow=true;
   scene.add(floor);
-  const marks=[];
-  for(let x=-12;x<=12;x++)for(let z=-12;z<=12;z++){
-    for(const [a,b] of [[.034,.003],[.003,.034]]){
-      marks.push(x-a,0,z-b,x+a,0,z-b,x+a,0,z+b,x-a,0,z-b,x+a,0,z+b,x-a,0,z+b);
-    }
-  }
-  const geometry=new T.BufferGeometry();
-  geometry.setAttribute("position",new T.Float32BufferAttribute(marks,3));
-  const grid=new T.Mesh(geometry,new T.MeshBasicMaterial({color:0xb7e8fe,side:T.DoubleSide,transparent:true,opacity:.36}));scene.add(grid);
+  const grid=new T.GridHelper(70,140,0x91b5ca,0x91b5ca);
+  grid.material.transparent=true;
+  grid.material.opacity=.26;
+  grid.material.depthWrite=false;
+  scene.add(grid);
 
   const mask=document.createElement("canvas");
   mask.width=mask.height=128;
