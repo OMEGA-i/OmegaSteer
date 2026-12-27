@@ -9,12 +9,12 @@ def install():
     original = WarmupCosineScheduler.get_lr
 
     def get_lr(self):
-        if not hasattr(self, 'joystick_anchor_step'):
+        if not hasattr(self, 'steer_anchor_step'):
             return original(self)
-        progress = min(1., max(0., (self.last_epoch - self.joystick_anchor_step) /
-                              max(1, self.num_training_steps - self.joystick_anchor_step)))
+        progress = min(1., max(0., (self.last_epoch - self.steer_anchor_step) /
+                              max(1, self.num_training_steps - self.steer_anchor_step)))
         return [self.final_lr + (lr - self.final_lr) * (1 + math.cos(math.pi * progress)) / 2
-                for lr in self.joystick_anchor_lrs]
+                for lr in self.steer_anchor_lrs]
 
     WarmupCosineScheduler.get_lr = get_lr
     WarmupCosineScheduler._steer_anchored = True

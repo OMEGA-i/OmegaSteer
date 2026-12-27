@@ -1,6 +1,6 @@
 {
   "xmlSha256": "afdcd26db3cb9c063d981e92c281771e67eecbc9d16306774e32dd282a3a6322",
-  "asset": "Unitree G1 29-DOF visual XML / OBJ set from the SuperMimic G1 retarget asset",
+  "asset": "Unitree G1 29-DOF visual XML / OBJ set from the Ω-Tracker G1 retarget asset",
   "geometry": "Original G1 visual geometry. MJCF visual offsets and fixed links preserved; meshopt-compressed GLB, 15-bit position and 10-bit normal quantization.",
   "modelSha256": "caf4cacbca6bf09714fc6ab388c50aa9ffb20be3a2110b25cc46d0f184260cd4",
   "meshes": [

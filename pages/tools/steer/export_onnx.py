@@ -83,7 +83,7 @@ def exporter(frame, destination):
                       input_names=["velocity", "category"], output_names=["positions", "world_rotations"],
                       opset_version=18, dynamo=False)
     from repair_export import fix_feature_assignments
-    fix_feature_assignments(destination / "raw.onnx", destination / "joystick.onnx")
+    fix_feature_assignments(destination / "raw.onnx", destination / "steer.onnx")
     (destination / "raw.onnx").unlink()
 
 

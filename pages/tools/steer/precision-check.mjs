@@ -10,7 +10,7 @@ const models = Object.fromEntries(entries.map(value=>value.split('=')));
 const commands = [[0,0],[.8,0],[0,.35],[-.3,0],[.8,.25],[.67,-.23],[0,-.35],[1.55,0],[-.65,.15],[.35,.2]];
 const server = createServer((req,res)=>{
   const [,model,file]=new URL(req.url,'http://localhost').pathname.split('/');
-  if(!Object.hasOwn(models,model)||!['joystick.onnx','signature.json'].includes(file)){
+  if(!Object.hasOwn(models,model)||!['steer.onnx','signature.json'].includes(file)){
     res.writeHead(404).end();return;
   }
   const path=join(models[model],file);

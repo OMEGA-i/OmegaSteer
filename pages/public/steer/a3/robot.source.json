@@ -1,6 +1,6 @@
 {
   "xmlSha256": "797f80caf29970a6d37fc7022f03dd1d78d0d5e8898b37a806e926b2528882e2",
-  "asset": "a3 visual meshes from the matched SuperMimic XML",
+  "asset": "a3 visual meshes from the matched Ω-Tracker XML",
   "geometry": "Original visual triangles and normals. MJCF fixed-body and geom offsets preserved. Materials relit for studio display.",
   "modelSha256": "525b128a75a175d22adc52bc154e7c535aaefa5af885080ed0ae49f0faca638f",
   "meshes": [

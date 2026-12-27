@@ -64,7 +64,7 @@ def main():
     for stage in ['root', 'pose']:
         path = run / stage / 'best.ckpt'
         ck = torch.load(path, map_location='cpu', weights_only=False, mmap=True)
-        audit = ck['joystick_audit']
+        audit = ck['steer_audit']
         verify_contract(audit, manifest, features, a.xml, tokenizer)
         model, _ = build_model(activate(), stage, rep, audit['steps'], tokenizer=tokenizer if stage == 'pose' else None,
                                preset='official', schedule_steps=audit['schedule_steps'])

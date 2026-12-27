@@ -352,7 +352,7 @@ def main():
         if restore_path:
             condition_parent = torch.load(
                 restore_path, map_location="cpu", weights_only=False, mmap=True
-            )["joystick_audit"]
+            )["steer_audit"]
         warmup = (
             int(config.model.args.keyframe_num_warmup_steps)
             if a.preset == "official"
@@ -512,7 +512,7 @@ def main():
         # wrote an updated audit but had not yet saved its first new checkpoint.
         parent_audit = torch.load(
             restore_path, map_location="cpu", weights_only=False, mmap=True
-        )["joystick_audit"]
+        )["steer_audit"]
         mutable = {
             "accumulate_grad_batches",
             "effective_batch_size",
@@ -681,8 +681,8 @@ def main():
                         raise ValueError(
                             "Cosine-phase continuation needs --extend-schedule"
                         )
-                    scheduler.joystick_anchor_step = scheduler.last_epoch
-                    scheduler.joystick_anchor_lrs = [
+                    scheduler.steer_anchor_step = scheduler.last_epoch
+                    scheduler.steer_anchor_lrs = [
                         g["lr"] for g in trainer.optimizers[0].param_groups
                     ]
                 scheduler.num_training_steps = a.steps
@@ -730,11 +730,11 @@ def main():
             for name, expected in self.frozen_state.items():
                 if not torch.equal(module.state_dict()[name].cpu(), expected):
                     raise ValueError(f"Frozen tokenizer state changed: {name}")
-            checkpoint["joystick_audit"] = audit
+            checkpoint["steer_audit"] = audit
 
         def on_load_checkpoint(self, trainer, module, checkpoint):
             expected = parent_audit if restore_path else audit
-            if checkpoint.get("joystick_audit") != expected:
+            if checkpoint.get("steer_audit") != expected:
                 raise ValueError("Checkpoint provenance mismatch")
             if restore_path:
                 # The launcher already deducted elapsed wall time. Do not count

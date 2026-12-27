@@ -90,7 +90,7 @@ if __name__ == "__main__":
     xml, manifest, destination = [Path(s).resolve() for s in sys.argv[sys.argv.index("--")+1:]]
     receipts = build(xml, manifest, destination)
     provenance = {"xmlSha256": hashlib.sha256(xml.read_bytes()).hexdigest(),
-                  "asset": xml.parent.name+" visual meshes from the matched SuperMimic XML",
+                  "asset": xml.parent.name+" visual meshes from the matched Ω-Tracker XML",
                   "geometry": "Original visual triangles and normals. MJCF fixed-body and geom offsets preserved. Materials relit for studio display.",
                   "modelSha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
                   "meshes": receipts}

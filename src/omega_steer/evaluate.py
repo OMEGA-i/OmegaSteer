@@ -64,7 +64,7 @@ def main():
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision('highest')
     checkpoint = torch.load(a.checkpoint, map_location='cpu', weights_only=False, mmap=True)
-    audit = checkpoint['joystick_audit']
+    audit = checkpoint['steer_audit']
     manifest = json.loads((a.features / 'manifest.json').read_text())
     verify_contract(audit, manifest, a.features, a.xml, a.tokenizer)
     rep = make_representation(a.xml, a.features / 'stats', embodiment=audit['embodiment'])

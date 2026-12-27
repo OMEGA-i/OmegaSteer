@@ -9,7 +9,7 @@ npm ci
 npm test
 npm run build
 d=dist/models/steer-mixed-v1
-gh release download g1-webgpu-mixed-v1 -R OMEGA-i/OmegaSteer -p signature.json -p joystick.onnx.gz -D "$d"
+gh release download g1-webgpu-mixed-v1 -R OMEGA-i/OmegaSteer -p signature.json -p steer.onnx.gz -D "$d"
 (cd "$d" && sha256sum -c ../../../tools/steer/browser.sha256)
 python -m pip install onnx==1.24.0
 python tools/steer/stream_graph.py "$d"

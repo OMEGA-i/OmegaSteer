@@ -111,7 +111,7 @@ export async function createGenerator(manifestUrl, jointNames, progress,backend=
       catch(error){clock.delivery="pages-fallback";data=await load(spec,absolute,6);}
     }else data=await load(spec,absolute,6);
   } else {
-    const response=await fetch(new URL(spec.model || "joystick.onnx",absolute));
+    const response=await fetch(new URL(spec.model || "steer.onnx",absolute));
     if(!response.ok)throw Error("MODEL");
     data=new Uint8Array(await response.arrayBuffer());
   }

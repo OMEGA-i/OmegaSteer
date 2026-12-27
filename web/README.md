@@ -1,6 +1,6 @@
 # Ω-Steer Motion Studio
 
-SuperMimicKit-inspired light 3D viewport, glass controls and playback dock.
+Ω-Tracker-inspired light 3D viewport, glass controls and playback dock.
 Four embodiments, source motion library, 25 FPS playback/scrubbing, world-frame
 root velocity plots, metric grid and read-only per-stage SwanLab status.
 

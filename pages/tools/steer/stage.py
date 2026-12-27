@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 directory = Path(sys.argv[1])
-archive = directory / "joystick.onnx.gz"
+archive = directory / "steer.onnx.gz"
 signature = directory / "signature.json"
 spec = json.loads(signature.read_text())
 with archive.open("rb") as compressed:

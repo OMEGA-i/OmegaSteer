@@ -12,7 +12,7 @@ def compare(model_dir, references):
     opt = ort.SessionOptions()
     opt.intra_op_num_threads = 4
     opt.inter_op_num_threads = 1
-    session = ort.InferenceSession(str(model_dir / "joystick.onnx"), opt, providers=["CPUExecutionProvider"])
+    session = ort.InferenceSession(str(model_dir / "steer.onnx"), opt, providers=["CPUExecutionProvider"])
     cases = {}
     for name, category in [("idle","idle"),("forward","walk_forward_medium"),("left","walk_left_medium"),
                            ("backward","walk_backward_slow"),("diagonal","walk_forward_left_medium")]:

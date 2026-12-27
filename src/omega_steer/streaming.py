@@ -37,7 +37,7 @@ class Resident:
         models = {}
         for stage in ('root', 'pose'):
             ck = torch.load(run / stage / 'best.ckpt', map_location='cpu', weights_only=False, mmap=True)
-            audit = ck['joystick_audit']
+            audit = ck['steer_audit']
             verify_contract(audit, manifest, features, self.xml, tokenizer)
             model, _ = build_model(activate(), stage, self.rep, audit['steps'], tokenizer=tokenizer if stage == 'pose' else None, preset='official', schedule_steps=audit['schedule_steps'])
             model.load_state_dict(ck['state_dict'], strict=True)

@@ -44,7 +44,7 @@ The browser uses the WebGPU execution provider, with auxiliary CPU operations as
 
 ## Local model and public delivery
 
-Keep `signature.json` and `joystick.onnx` together in the directory specified by `STEER_MODEL_DIR`. The original FP32 graph is 736,337,531 bytes. Pages uses the mixed INT8/FP16 weight export. The workflow verifies the compressed graph and signature, then runs `tools/steer/stage.py` to split the compressed stream into 16 MiB same-origin fragments. The client downloads about 224 MiB on its first generation, inflates the fragments in order and reuses the compiled session. Five recorded samples remain available on devices without WebGPU or enough memory.
+Keep `signature.json` and `steer.onnx` together in the directory specified by `STEER_MODEL_DIR`. The original FP32 graph is 736,337,531 bytes. Pages uses the mixed INT8/FP16 weight export. The workflow verifies the compressed graph and signature, then runs `tools/steer/stage.py` to split the compressed stream into 16 MiB same-origin fragments. The client downloads about 224 MiB on its first generation, inflates the fragments in order and reuses the compiled session. Five recorded samples remain available on devices without WebGPU or enough memory.
 
 ## G1 visual assets
 
@@ -60,7 +60,7 @@ Use the original FP32 graph and signature from g1-webgpu-v1. Run the following f
 for mode in fp16 int8 mixed; do
   mkdir -p "$OUTPUT/$mode"
   cp "$FP32/signature.json" "$OUTPUT/$mode/"
-  python tools/steer/compact.py "$FP32/joystick.onnx" "$OUTPUT/$mode/joystick.onnx" "$mode"
+  python tools/steer/compact.py "$FP32/steer.onnx" "$OUTPUT/$mode/steer.onnx" "$mode"
 done
 node tools/steer/precision-check.mjs http://localhost:4321 "$OUTPUT/quality.json" \
   baseline="$FP32" fp16="$OUTPUT/fp16" int8="$OUTPUT/int8" mixed="$OUTPUT/mixed"

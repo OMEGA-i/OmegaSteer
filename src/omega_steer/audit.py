@@ -1,4 +1,4 @@
-"""Read-only SuperMimicKit contract/FK audit; never launches training."""
+"""Read-only Ω-Tracker contract/FK audit; never launches training."""
 import argparse
 import hashlib
 import json

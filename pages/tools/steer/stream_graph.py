@@ -8,7 +8,7 @@ import onnx
 from onnx import helper, numpy_helper, TensorProto
 
 directory = Path(sys.argv[1])
-archive = directory / "joystick.onnx.gz"
+archive = directory / "steer.onnx.gz"
 signature = directory / "signature.json"
 spec = json.loads(signature.read_text())
 if hashlib.sha256(archive.read_bytes()).hexdigest() != Path(__file__).with_name("browser.sha256").read_text().split()[0]:
