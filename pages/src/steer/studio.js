@@ -191,8 +191,35 @@ export async function mountSteer(host) {
       }),
     );
   }
+  let hasReadyGpu = false;
+  async function detectGpuReady() {
+    const gpu = globalThis.navigator?.gpu;
+    if (!gpu) return false;
+    for (const opts of [
+      { powerPreference: "high-performance" },
+      undefined,
+      { featureLevel: "compatibility", powerPreference: "high-performance" },
+      { featureLevel: "compatibility" },
+    ]) {
+      const adapter = await gpu.requestAdapter(opts).catch(() => null);
+      if (adapter && !adapter.isFallbackAdapter) return true;
+    }
+    return false;
+  }
+  void detectGpuReady().then((ok) => {
+    hasReadyGpu = ok;
+    if (!running && !generate) {
+      engine(
+        ok ? "WebGPU" : "",
+        ok ? t("Replay · WebGPU ready", "预录回放 · WebGPU 就绪") : t("Replay · No inference", "预录回放 · 未运行推理")
+      );
+    }
+  });
   async function replay(sample, initial = false) {
-    engine("",t("Replay · No inference","预录回放 · 未运行推理"));
+    engine(
+      generate?.backend || (hasReadyGpu ? "WebGPU" : ""),
+      hasReadyGpu ? t("Replay · WebGPU ready", "预录回放 · WebGPU 就绪") : t("Replay · No inference", "预录回放 · 未运行推理")
+    );
     const request = ++generation;
     stop();
     controls(false);
