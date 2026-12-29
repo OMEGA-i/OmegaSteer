@@ -16,6 +16,8 @@ SeMoCo and [Ω-Steer](https://github.com/OMEGA-i/OmegaSteer) generate whole-body
 
 ## Development
 
+- [Studio film](pages/tools/steer/studio/) · Render the report film from five motion samples.
+
 - [Browser demo](pages/) · Build and deploy the ONNX viewer.
 - [Python studio](web/) · Stream motion from server-side checkpoints.
 - [Training and evaluation](docs/training.md) · Prepare data, train the three modules and evaluate checkpoints.
